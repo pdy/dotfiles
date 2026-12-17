@@ -25,6 +25,7 @@ Plug 'ycm-core/YouCompleteMe'
 "Plug 'moll/vim-node'
 Plug 'scrooloose/nerdTree'
 Plug 'junegunn/fzf'
+Plug 'junegunn/fzf.vim'
 
 call plug#end()
 
@@ -33,7 +34,54 @@ call plug#end()
 "                           fzf fuzzy find                                "
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-nmap <C-P> :FZF<CR>
+" junegunn/fzf.vim
+" nmap <C-P> :Files<CR> is all the files
+" nmap <C-P> :GFiles<CR> is git ls-files
+
+function! s:SmartFiles() abort
+  let l:dir = getcwd() . ';'
+  if !empty(finddir('.git', l:dir)) || !empty(findfile('.git', l:dir))
+    GFiles --cached --others --exclude-standard
+  else
+    Files
+  endif
+endfunction
+
+nnoremap <leader>p :call <SID>SmartFiles()<CR>
+nnoremap <leader>b :Buffers<CR>
+
+
+" junegunn/fzf
+"nmap <C-P> :FZF<CR>
+
+" let s:fzf_default_cmd = $FZF_DEFAULT_COMMAND
+"
+" let s:fzf_workspaces = [
+"       \ 'c:/work/repo/navstation',
+"       \ ]
+"
+" function! s:InWorkspace() abort
+"   let l:cwd = tolower(substitute(getcwd(), '\\', '/', 'g')) . '/'
+"   for l:ws in s:fzf_workspaces
+"     if stridx(l:cwd, tolower(l:ws) . '/') == 0
+"       return 1
+"     endif
+"   endfor
+"   return 0
+" endfunction
+"
+" function! s:SetFzfSource() abort
+"   if s:InWorkspace()
+"     let $FZF_DEFAULT_COMMAND = 'git ls-files --cached --others --exclude-standard'
+"   else
+"     let $FZF_DEFAULT_COMMAND = s:fzf_default_cmd
+"   endif
+" endfunction
+"
+" augroup fzf_workspace
+"   autocmd!
+"   autocmd VimEnter,DirChanged * call s:SetFzfSource()
+" augroup END
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 "                           reset vimrc augroup                           "
@@ -73,10 +121,18 @@ syntax on
 "                        gvim sepcific settings                           "
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 if has('gui_running')
-    set background=dark
-    colorscheme solarized
+"    set background=dark
+"    colorscheme solarized
+"    colorscheme evening
+"    colorscheme habamax
+"    colorscheme retrobox
+    colorscheme sorbet
 
-    set guifont=Monospace\ 12
+    if has("gui_win32")
+      set guifont=Consolas:h11:cANSI
+    else
+      set guifont=Monospace\ 11
+    endif
 endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -105,11 +161,20 @@ let g:tern_map_keys=1
 "                        YouCompleteMe settings                           "
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
+" this does not seems to be needed
+" let g:ycm_clangd_args = ['--query-driver=C:\\PROGRA~1\\MICROS~4\\2022\\PROFES~1\\VC\\Tools\\MSVC\\1444~1.352\\bin\\Hostx64\\x64\\cl.exe']
+"
+      \'-std=c++23',
+" let g:ycm_clangd_args = [
+      \'--completion-style=detailed',
+      \'--log=verbose'
+      \]
+
 let g:ycm_auto_hover=''
 
 let g:ycm_goto_buffer_command = 'vertical-split'
 "let g:ycm_goto_buffer_command = 'split'
-let g:ycm_global_ycm_extra_conf = "~/.vim/.ycm_extra_conf.py"
+let g:ycm_global_ycm_extra_conf = "~/vimfiles/ycm_extra_conf.py"
 let g:ycm_confirm_extra_conf = 0
 
 " let g:ycm_cache_omnifunc = 1 // default 1
@@ -117,8 +182,8 @@ let g:ycm_confirm_extra_conf = 0
 let g:ycm_min_num_of_chars_for_completion = 3 " default 1
 let g:ycm_min_num_identifier_candidate_chars = 3 " default 2
 
-let g:ycm_filetype_whitelist = { 'h': 1,'cpp' : 1, 'c' : 1, 'javascript' : 1 }
-"let g:ycm_filetype_whitelist = { 'h': 1,'cpp' : 1, 'c' : 1 }
+"let g:ycm_filetype_whitelist = { 'h': 1,'cpp' : 1, 'c' : 1, 'javascript' : 1 }
+let g:ycm_filetype_whitelist = { 'h': 1, 'hpp': 1, 'cpp' : 1, 'c' : 1 }
 let g:ycm_seed_identifiers_with_syntax = 1
 let g:ycm_collect_identifiers_from_tags_files = 1
 
@@ -128,6 +193,7 @@ let g:ycm_server_log_level = 'error'
 
 nnoremap <F4> :YcmDiags<CR>
 nnoremap <F5> :YcmForceCompileAndDiagnostics<CR>
+nnoremap <F6> :YcmCompleter GoToAlternateFile<CR>
 nnoremap <leader>gd :YcmCompleter GoToDeclaration<CR>
 nnoremap <leader>gdf :YcmCompleter GoToDefinition<CR>
 nnoremap <leader>gi :YcmCompleter GoToInclude<CR>
