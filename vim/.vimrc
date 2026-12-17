@@ -132,6 +132,9 @@ if has('gui_running')
       set guifont=Consolas:h11:cANSI
     else
       set guifont=Monospace\ 11
+      "to checkout
+      "elseif has('gui_gtk')
+      "set guifont=Inconsolata\ 11,DejaVu\ Sans\ Mono\ 11,Source\ Code\ Pro\ 11,Noto\ Sans\ Mono\ 11,Liberation\ Mono\ 11
     endif
 endif
 
