@@ -126,16 +126,29 @@ if has('gui_running')
 "    colorscheme evening
 "    colorscheme habamax
 "    colorscheme retrobox
-    colorscheme sorbet
+  colorscheme sorbet
 
-    if has("gui_win32")
-      set guifont=Consolas:h11:cANSI
-    else
-      set guifont=Monospace\ 11
-      "to checkout
-      "elseif has('gui_gtk')
-      "set guifont=Inconsolata\ 11,DejaVu\ Sans\ Mono\ 11,Source\ Code\ Pro\ 11,Noto\ Sans\ Mono\ 11,Liberation\ Mono\ 11
-    endif
+  set guioptions-=T
+
+  " +------+--------------------------------------------------+
+  " | Flag | What it controls                                 |
+  " +------+--------------------------------------------------+
+  " | T    | Toolbar with buttons                             |
+  " | m    | Menu bar (File, Edit, View and so on)            |
+  " | r    | Right-hand scrollbar                             |
+  " | L    | Left-hand scrollbar when the window is split     |
+  " |      | vertically                                       |
+  " | e    | GUI tab pages instead of text tab labels         |
+  " +------+--------------------------------------------------+
+
+  if has("gui_win32")
+    set guifont=Consolas:h11:cANSI
+  else
+    set guifont=Monospace\ 11
+    "to checkout
+    "elseif has('gui_gtk')
+    "set guifont=Inconsolata\ 11,DejaVu\ Sans\ Mono\ 11,Source\ Code\ Pro\ 11,Noto\ Sans\ Mono\ 11,Liberation\ Mono\ 11
+  endif
 endif
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
