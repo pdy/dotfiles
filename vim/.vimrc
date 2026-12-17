@@ -129,6 +129,7 @@ if has('gui_running')
   colorscheme sorbet
 
   set guioptions-=T
+  set guioptions-=e
 
   " +------+--------------------------------------------------+
   " | Flag | What it controls                                 |
